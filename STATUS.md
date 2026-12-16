@@ -5,25 +5,27 @@
 A local-first Python CLI for FFXIV players to track levequests, weekly
 allowances, deliveries, and rewards. Data is stored in a local JSON file
 (default `levequests.json`, or any path with `--data-file`); nothing is sent
-online and no game assets are used.
+online and no game assets are used. The design is beginner-friendly, warm, and
+step-by-step, matching the Asdale Dynamics, LLC style.
 
 Files:
+- `levequest_tracker/__init__.py` — package exports
+- `levequest_tracker/__main__.py` — enables `python3 -m levequest_tracker`
+- `levequest_tracker/cli.py` — argparse CLI: `add`, `list`, `show`, `deliver`,
+  `use`, `complete`, `reward`, `reset`, `remove`, `export`
 - `levequest_tracker/models.py` — `Delivery`, `Reward`, `Levequest`, `Tracker`
   data models with allowance math, delivery/reward tracking, completion rules,
-  and JSON round-trips.
+  and JSON round-trips
 - `levequest_tracker/storage.py` — `Storage` load/save/export over a local JSON
-  file.
-- `levequest_tracker/cli.py` — argparse CLI: `add`, `list`, `show`, `deliver`,
-  `use`, `complete`, `reward`, `reset`, `remove`, `export`.
+  file
 - `tests/test_tracker.py` — 14 unit tests covering entry logic (allowances,
-  deliveries, completion rules, round-trips, tracker queries).
-- `pyproject.toml` — project metadata and `levequest` console script entry
-  point.
+  deliveries, completion rules, round-trips, tracker queries)
+- `pyproject.toml` — project metadata and `levequest` console script entry point
 - `README.md` — usage with copy-paste commands, command table, examples, tests,
-  storage, credit, license.
-- `LICENSE` — MIT, copyright Asdale Dynamics, LLC.
-- `idea.md` — quality-gate step 0 verdict.
-- `STATUS.md` — this file.
+  storage, credit, license (rewritten in plain, warm, beginner-friendly English)
+- `LICENSE` — MIT, copyright `Copyright (c) 2026 Asdale Dynamics, LLC`
+- `idea.md` — quality-gate step 0 verdict (VERDICT: BUILD)
+- `STATUS.md` — this file
 
 ## How to run it
 
@@ -38,7 +40,7 @@ levequest list
 levequest export backup.json
 ```
 
-Or without installing: `python3 -m levequest_tracker.cli <command>`
+Or without installing: `python3 -m levequest_tracker <command>`
 
 ## Verification results
 
@@ -46,7 +48,11 @@ Or without installing: `python3 -m levequest_tracker.cli <command>`
 - End-to-end smoke test of `add`, `deliver`, `use`, `complete`, `list`, `show`,
   `export`, `reset`, `remove`: all commands behave as expected; completion
   correctly rejects levequests with undelivered items.
+- `python3 -m levequest_tracker` (via `__main__.py`) works.
 - No test dependencies (stdlib `unittest` only); runs offline.
+- README contains a Usage section with copy-paste commands.
+- LICENSE copyright line is exactly `Copyright (c) 2026 Asdale Dynamics, LLC`.
+- README credits Asdale Dynamics, LLC.
 
 ## Known gaps
 
